@@ -1,0 +1,84 @@
+{
+  "nodes": [
+    {
+      "id": "kv-shared",
+      "label": "Key Vault",
+      "subtitle": "kv-use-shared-dev",
+      "icon": "/icons/azure/security/key-vault.png"
+    },
+    {
+      "id": "kv-icb",
+      "label": "Key Vault",
+      "subtitle": "kv-use2-icb-dev",
+      "icon": "/icons/azure/security/key-vault.png"
+    },
+    {
+      "id": "st-shared",
+      "label": "Storage Account",
+      "subtitle": "stouseshareddev",
+      "icon": "/icons/azure/storage/storage-account.png"
+    },
+    {
+      "id": "st-icb",
+      "label": "Storage Account",
+      "subtitle": "stouse2icbdev",
+      "icon": "/icons/azure/storage/storage-account.png"
+    },
+    {
+      "id": "webapp",
+      "label": "Web App",
+      "subtitle": "app-infracodebase-use2-dev",
+      "icon": "/icons/azure/application/web-app.png"
+    },
+    {
+      "id": "postgres",
+      "label": "PostgreSQL",
+      "subtitle": "psqlflxsvr-use2-infracodebase-dev",
+      "icon": "/icons/azure/data/azure-database-for-postgresql.png"
+    },
+    {
+      "id": "appinsights",
+      "label": "Application Insights",
+      "subtitle": "appi-use2-infracodebase-dev",
+      "icon": "/icons/azure/management/application-insights.png"
+    },
+    {
+      "id": "loganalytics",
+      "label": "Log Analytics",
+      "subtitle": "log-use2-infracodebase-dev",
+      "icon": "/icons/azure/management/log-analytics-solution.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "webapp-postgres",
+      "source": "webapp",
+      "target": "postgres",
+      "label": "connects to"
+    },
+    {
+      "id": "webapp-kv-icb",
+      "source": "webapp",
+      "target": "kv-icb",
+      "label": "reads secrets"
+    },
+    {
+      "id": "webapp-st-icb",
+      "source": "webapp",
+      "target": "st-icb",
+      "label": "stores data"
+    },
+    {
+      "id": "webapp-appinsights",
+      "source": "webapp",
+      "target": "appinsights",
+      "label": "sends telemetry"
+    },
+    {
+      "id": "appinsights-loganalytics",
+      "source": "appinsights",
+      "target": "loganalytics",
+      "label": "logs to"
+    }
+  ]
+}
